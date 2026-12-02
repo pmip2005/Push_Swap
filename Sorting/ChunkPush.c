@@ -14,7 +14,8 @@
 
 /* Move ranks in [first_rank, end_rank) from A to B. */
 /* Indices must be assigned. */
-void	push_chunk(t_stack *a, t_stack *b, int first_rank, int end_rank)
+void	push_chunk(t_stack *a, t_stack *b, int first_rank, int end_rank,
+		t_stats *stats)
 {
 	t_node	*target;
 	int		midpoint;
@@ -24,10 +25,10 @@ void	push_chunk(t_stack *a, t_stack *b, int first_rank, int end_rank)
 	/* TODO: While target is not NULL: */
 	while (target)
 	{
-		bring_to_top(a, target, 'a');
-		op_pb(a, b);
+		bring_to_top(a, target, 'a', stats);
+		op_pb(a, b, stats);
 		if (b->top->index < midpoint)
-			op_rb(b);
+			op_rb(b, stats);
 		target = find_chunk_target(a, first_rank, end_rank);
 	}
 }

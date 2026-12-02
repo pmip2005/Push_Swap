@@ -14,7 +14,7 @@
 
 /* Repeatedly move the smallest value to B until A has three values. */
 /* Sort the remaining three, then restore the values from B. */
-void	sort_five(t_stack *a, t_stack *b)
+void	sort_five(t_stack *a, t_stack *b, t_stats *stats)
 {
 	t_node	*smallest;
 	t_node	*i;
@@ -31,10 +31,10 @@ void	sort_five(t_stack *a, t_stack *b)
 				smallest = i;
 			i = i->below;
 		}
-		bring_to_top(a, smallest, 'a');
-		op_pb(a, b);
+		bring_to_top(a, smallest, 'a', stats);
+		op_pb(a, b, stats);
 	}
-	sort_three(a);
+	sort_three(a, stats);
 	while (b->size)
-		op_pa(a, b);
+		op_pa(a, b, stats);
 }

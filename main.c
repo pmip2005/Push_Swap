@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-11-19 00:32:47 by ppoco             #+#    #+#             */
-/*   Updated: 2026-11-19 00:32:47 by ppoco            ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "PushSwap.h"
 
 static int	same_word(const char *left, const char *right)
@@ -43,67 +31,38 @@ static t_strategy	read_strategy(int *argc, char ***argv)
 	return (ADAPTIVE);
 }
 
-static t_strategy	adaptive_strategy(t_stack *a)
+static int	read_bench(int *argc, char ***argv)
 {
-	t_node		*first;
-	t_node		*second;
-	long long	mistakes;
-	long long	total_pairs;
-
-	mistakes = 0;
-	first = a->top;
-	while (first)
+	if (*argc >= 2 && same_word((*argv)[1], "--bench"))
 	{
-		second = first->below;
-		while (second)
-		{
-			mistakes += (first->value > second->value);
-			second = second->below;
-		}
-		first = first->below;
+		(*argc)--;
+		(*argv)++;
+		return (1);
 	}
-	total_pairs = (long long)a->size * (a->size - 1) / 2;
-	if (mistakes <= (total_pairs - 1) / 5)
-		return (SIMPLE);
-	if (mistakes <= (total_pairs - 1) / 2)
-		return (MEDIUM);
-	return (COMPLEX);
-}
-
-static void	sort_stack(t_stack *a, t_stack *b, t_strategy strategy)
-{
-	if (stack_is_sorted(a))
-		return ;
-	if (a->size == 2 && (strategy == ADAPTIVE || strategy == SIMPLE))
-		op_ra(a);
-	else if (a->size == 3 && (strategy == ADAPTIVE || strategy == SIMPLE))
-		sort_three(a);
-	else if (a->size <= 5 && strategy == ADAPTIVE)
-		sort_five(a, b);
-	else
-	{
-		if (strategy == ADAPTIVE)
-			strategy = adaptive_strategy(a);
-		if (strategy == SIMPLE)
-			sort_five(a, b);
-		else if (strategy == MEDIUM)
-			chunk_sort(a, b);
-		else
-			radix_sort(a, b);
-	}
+	return (0);
 }
 
 int	main(int argc, char **argv)
 {
 	t_stack		a;
 	t_stack		b;
+	t_stats		stats;
 	t_strategy	strategy;
+	t_strategy	used_strategy;
+	int		bench_mode;
 
+	stats_init(&stats);
 	stack_init(&a);
 	stack_init(&b);
+	bench_mode = read_bench(&argc, &argv);
 	strategy = read_strategy(&argc, &argv);
+	if (!bench_mode)
+		bench_mode = read_bench(&argc, &argv);
 	if (!parse_arguments(&a, argc, argv))
 		return (write(2, "Error\n", 6), 1);
-	sort_stack(&a, &b, strategy);
+	set_disorder(&a, &stats);
+	used_strategy = sort_stack(&a, &b, strategy, &stats);
+	if (bench_mode)
+		print_bench(&stats, used_strategy);
 	return (stack_clear(&a), stack_clear(&b), 0);
 }

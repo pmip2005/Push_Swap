@@ -23,7 +23,7 @@ static int	chunk_width(int size)
 }
 
 /* Sort A by rank ranges. B must start empty. */
-void	chunk_sort(t_stack *a, t_stack *b)
+void	chunk_sort(t_stack *a, t_stack *b, t_stats *stats)
 {
 	int	width;
 	int	first_rank;
@@ -37,9 +37,9 @@ void	chunk_sort(t_stack *a, t_stack *b)
 		end_rank = first_rank + a->size;
 		if (width < a->size)
 			end_rank = first_rank + width;
-		push_chunk(a, b, first_rank, end_rank);
+		push_chunk(a, b, first_rank, end_rank, stats);
 		first_rank = end_rank;
 	}
 	while (b->size)
-		pull_max(a, b);
+		pull_max(a, b, stats);
 }

@@ -78,12 +78,14 @@ int	main(int argc, char **argv)
 {
 	t_stack	a;
 	t_stack	b;
+	t_stats	stats;
 	t_node	*nodes[5];
 	int		i;
 
 	assert(argc >= 4 && argc <= 6);
 	stack_init(&a);
 	stack_init(&b);
+	stats = (t_stats){0};
 	i = 0;
 	while (i < argc - 1)
 	{
@@ -94,9 +96,9 @@ int	main(int argc, char **argv)
 	}
 	order_nodes(nodes, argc - 1);
 	if (argc == 4)
-		sort_three(&a);
+		sort_three(&a, &stats);
 	else
-		sort_five(&a, &b);
+		sort_five(&a, &b, &stats);
 	check_result(&a, &b, nodes, argc - 1);
 	stack_clear(&a);
 	stack_clear(&b);

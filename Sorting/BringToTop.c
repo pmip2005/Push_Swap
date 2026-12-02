@@ -14,11 +14,11 @@
 
 /* Move target to the top of stack s. Target must belong to s. */
 /* Use 'a' or 'b' to select the stack's rotation instructions. */
-void	bring_to_top(t_stack *s, t_node *target, char stack)
+void	bring_to_top(t_stack *s, t_node *target, char stack, t_stats *stats)
 {
 	t_node	*i;
 	int		pos;
-	void	(*rotate)(t_stack *);
+	void	(*rotate)(t_stack *, t_stats *);
 
 	pos = 0;
 	i = s->top;
@@ -39,5 +39,5 @@ void	bring_to_top(t_stack *s, t_node *target, char stack)
 			rotate = op_rb;
 	}
 	while (target != s->top)
-		rotate(s);
+		rotate(s, stats);
 }

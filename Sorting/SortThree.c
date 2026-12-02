@@ -13,7 +13,7 @@
 #include "Sorting.h"
 
 /* Sort exactly three distinct values, smallest at the top. */
-void	sort_three(t_stack *a)
+void	sort_three(t_stack *a, t_stats *stats)
 {
 	t_node	*largest;
 	t_node	*i;
@@ -29,9 +29,9 @@ void	sort_three(t_stack *a)
 		i = i->below;
 	}
 	if (largest == a->top)
-		op_ra(a);
+		op_ra(a, stats);
 	else if (largest != a->bottom)
-		op_rra(a);
+		op_rra(a, stats);
 	if (a->top->value > a->top->below->value)
-		op_sa(a);
+		op_sa(a, stats);
 }

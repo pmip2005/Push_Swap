@@ -13,7 +13,7 @@
 #include "Sorting.h"
 
 /* Move the largest-ranked node from B onto A. */
-void	pull_max(t_stack *a, t_stack *b)
+void	pull_max(t_stack *a, t_stack *b, t_stats *stats)
 {
 	t_node	*scan;
 	t_node	*largest;
@@ -28,6 +28,6 @@ void	pull_max(t_stack *a, t_stack *b)
 			largest = scan;
 		scan = scan->below;
 	}
-	bring_to_top(b, largest, 'b');
-	op_pa(a, b);
+	bring_to_top(b, largest, 'b', stats);
+	op_pa(a, b, stats);
 }

@@ -24,6 +24,9 @@ STACK_SRCS := \
 	StackChecks.c \
 	NodeBehaviours.c
 
+BENCH_SRCS := \
+	Bench.c
+
 OPERATION_SRCS := \
 	Swap.c \
 	Push.c \
@@ -53,6 +56,9 @@ PARSING_SRCS := \
 
 SRCS := \
 	main.c \
+	Strategy.c \
+	BenchmarkOutput.c \
+	$(BENCH_SRCS) \
 	$(STACK_SRCS) \
 	$(OPERATION_SRCS) \
 	$(SORTING_SRCS) \
@@ -65,6 +71,7 @@ OBJS := $(SRCS:%.c=$(BUILD)/%.o)
 # Recompile when a project header changes. Escape the space in Stack Structure.
 HEADERS := \
 	PushSwap.h \
+	Bench/Bench.h \
 	Parsing/Parsing.h \
 	Sorting/Sorting.h \
 	Operations/Operations.h \
@@ -92,6 +99,9 @@ $(BUILD)/%.o: Stack\ Structure/%.c $(HEADERS) Makefile | $(BUILD)
 	$(CC) $(CFLAGS) -c "$<" -o $@
 
 $(BUILD)/%.o: Operations/%.c $(HEADERS) Makefile | $(BUILD)
+	$(CC) $(CFLAGS) -c "$<" -o $@
+
+$(BUILD)/%.o: Bench/%.c $(HEADERS) Makefile | $(BUILD)
 	$(CC) $(CFLAGS) -c "$<" -o $@
 
 $(BUILD)/%.o: Sorting/%.c $(HEADERS) Makefile | $(BUILD)
