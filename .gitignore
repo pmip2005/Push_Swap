@@ -1,0 +1,7 @@
+obj/
+obj-sanitized/
+push_swap
+push_swap_sanitized
+checker_linux
+__pycache__/
+*.o

@@ -7,11 +7,36 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'Sorting' / 'tests'))
-from test_sorting import replay
 
 BINARY = ROOT / 'push_swap'
 STRATEGIES = [(), ('--simple',), ('--medium',), ('--complex',), ('--adaptive',)]
+
+
+def replay(values, instructions):
+    a, b = list(values), []
+    for instruction in instructions:
+        if instruction in ('sa', 'sb', 'ss'):
+            for stack in ([a] if instruction == 'sa' else
+                          [b] if instruction == 'sb' else [a, b]):
+                if len(stack) >= 2:
+                    stack[0], stack[1] = stack[1], stack[0]
+        elif instruction in ('pa', 'pb'):
+            source, destination = (b, a) if instruction == 'pa' else (a, b)
+            if source:
+                destination.insert(0, source.pop(0))
+        elif instruction in ('ra', 'rb', 'rr', 'rra', 'rrb', 'rrr'):
+            stacks = ([a] if instruction in ('ra', 'rra') else
+                      [b] if instruction in ('rb', 'rrb') else [a, b])
+            for stack in stacks:
+                if len(stack) >= 2:
+                    if instruction in ('rra', 'rrb', 'rrr'):
+                        stack.insert(0, stack.pop())
+                    else:
+                        stack.append(stack.pop(0))
+        else:
+            raise RuntimeError(f'Unknown instruction: {instruction!r}')
+    if a != sorted(values) or b:
+        raise RuntimeError(f'Instruction replay failed: A={a}, B={b}')
 
 
 def run(arguments):
@@ -79,6 +104,34 @@ def main():
                                    f'{result.stderr!r}')
             count += 1
     print('  [PASS] Invalid input and duplicates: exact error output and exit status')
+
+    # --bench: metrics only on stderr, in any flag order, counts must match.
+    names = {'': 'Adaptive', '--simple': 'Simple', '--medium': 'Medium',
+             '--complex': 'Complex', '--adaptive': 'Adaptive'}
+    values = [4, 67, 3, 87, 23, 1, 9, 55, 12, 40]
+    args = list(map(str, values))
+    for strategy in STRATEGIES:
+        for order in ([*strategy, '--bench'], ['--bench', *strategy]):
+            result = run([*order, *args])
+            plain = run([*strategy, *args])
+            if result.returncode or result.stdout != plain.stdout:
+                raise RuntimeError(f'{order!r}: --bench changed stdout')
+            replay(values, result.stdout.splitlines())
+            err = result.stderr
+            name = names[strategy[0] if strategy else '']
+            moves = len(result.stdout.splitlines())
+            if (not err.startswith('[bench] disorder: ')
+                    or f'[bench] strategy: {name} / O(' not in err
+                    or f'[bench] total_ops: {moves}\n' not in err):
+                raise RuntimeError(f'{order!r}: bad bench output {err!r}')
+            count += 1
+    result = run(['--bench', '3', '1', '2'])
+    if '[bench] disorder: 66.67%' not in result.stderr:
+        raise RuntimeError(f'Bad disorder percentage {result.stderr!r}')
+    for arguments in (['--bench', '--bench', '1'], ['--bench', '1', '--bench']):
+        if run(arguments).stderr != 'Error\n':
+            raise RuntimeError(f'{arguments!r}: expected Error')
+    print('  [PASS] --bench output on stderr, any flag order')
 
     # Check both sides of the adaptive thresholds: 20% and 50% of 45 pairs.
     for mistakes in (0, 1, 8, 9, 22, 23, 45):
