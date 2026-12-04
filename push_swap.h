@@ -6,7 +6,7 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:08:02 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 21:09:58 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,19 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-/* No de uma lista duplamente ligada. value e o numero recebido e index e  */
-/* o seu rank (0 = menor valor), atribuido antes dos algoritmos grandes.   */
+/* One node of a list with links up and down. value is the number we got. */
+/* index is its rank (0 = smallest value). keep marks the nodes that      */
+/* Simple leaves in A (the longest part that is already sorted).          */
 typedef struct s_node
 {
 	int				value;
 	int				index;
+	int				keep;
 	struct s_node	*above;
 	struct s_node	*below;
 }	t_node;
 
-/* Stack com acesso direto ao topo e ao fundo, e o numero de nos.          */
+/* A stack. We can see the top and the bottom, and we know its size. */
 typedef struct s_stack
 {
 	t_node	*top;
@@ -36,8 +38,8 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
-/* Codigos das 11 operacoes, pela ordem em que o --bench as mostra.     */
-/* OP_COUNT e o numero de operacoes; OP_NONE significa "nenhuma".       */
+/* Codes for the 11 operations, in the order that --bench shows them.  */
+/* OP_COUNT is the number of operations. OP_NONE means "no operation". */
 typedef enum e_op
 {
 	OP_SA,
@@ -55,9 +57,9 @@ typedef enum e_op
 	OP_NONE
 }	t_op;
 
-/* Metricas do modo --bench. mistakes e pairs guardam a desordem medida  */
-/* antes de qualquer operacao (disorder = mistakes / pairs); count[op] e */
-/* o numero de vezes que cada operacao foi escrita.                      */
+/* Numbers for --bench. mistakes and pairs are counted before any move */
+/* (disorder = mistakes / pairs). count[op] says how many times each   */
+/* operation was printed.                                              */
 typedef struct s_stats
 {
 	long long	mistakes;
@@ -73,9 +75,9 @@ typedef enum e_strategy
 	COMPLEX
 }	t_strategy;
 
-/* Estado completo do programa. strategy e a estrategia pedida pela flag;  */
-/* regime e a classe de complexidade efetivamente usada. ops guarda as     */
-/* operacoes geradas (ops_len usadas, ops_cap reservadas) ate ao fim.      */
+/* All the program data. strategy is the strategy from the flag.   */
+/* regime is the complexity class we really use. ops keeps all the */
+/* operations until the end (ops_len used, ops_cap reserved).      */
 typedef struct s_ps
 {
 	t_stack		a;
@@ -89,7 +91,7 @@ typedef struct s_ps
 	int			ops_cap;
 }	t_ps;
 
-/* Os 4 locais onde um bloco do quick sort pode estar. */
+/* The 4 places where a block of the quick sort can be. */
 typedef enum e_loc
 {
 	TOP_A,
@@ -98,7 +100,7 @@ typedef enum e_loc
 	BOTTOM_B
 }	t_loc;
 
-/* Bloco do quick sort: size elementos com os ranks [lo, lo + size). */
+/* A block of the quick sort: size elements with ranks [lo, lo + size). */
 typedef struct s_chunk
 {
 	t_loc	loc;
@@ -121,7 +123,7 @@ int			stack_is_sorted(t_stack *stack);
 int			stack_contains(t_stack *stack, int value);
 t_node		*node_new(int value);
 
-/* Operacoes Push_swap: alteram as stacks e registam-se no buffer */
+/* Push_swap operations: they change the stacks and save the operation */
 void		op_sa(t_ps *ps);
 void		op_sb(t_ps *ps);
 void		op_ss(t_ps *ps);
@@ -143,13 +145,14 @@ char		**ft_split(const char *s, char c);
 char		*ft_substr(const char *s, unsigned int start, size_t len);
 size_t		ft_strlen(const char *s);
 
-/* Buffer de operacoes: ops_buffer.c, ops_output.c */
+/* Operation buffer: ops_buffer.c, ops_output.c */
 void		record_op(t_ps *ps, t_op op);
 void		flush_ops(t_ps *ps);
 void		free_all(t_ps *ps);
+void		exit_error(t_ps *ps);
 const char	*op_name(t_op op);
 
-/* Flags, desordem, escolha da estrategia e --bench */
+/* Flags, disorder, choice of strategy and --bench */
 void		read_flags(int *argc, char ***argv, t_ps *ps);
 void		measure_disorder(t_ps *ps);
 void		sort_stack(t_ps *ps);
@@ -157,13 +160,20 @@ void		ft_putstr_fd(const char *s, int fd);
 void		ft_putnbr_fd(long long n, int fd);
 void		print_bench(t_ps *ps);
 
-/* Casos pequenos e Simple O(n^2): sort_small.c */
+/* Small cases (up to 5): sort_small.c. Easy shapes: shapes.c */
 void		sort_small(t_ps *ps);
-void		simple_sort(t_ps *ps);
+void		sort_five(t_ps *ps);
+int			sort_shape(t_ps *ps);
 
-/* Ferramentas comuns: ranks e rotacao mais barata ate ao topo */
+/* Simple O(n^2): insert_sort.c, insert_cost.c, lis.c */
+void		simple_sort(t_ps *ps);
+void		cheapest_insert(t_ps *ps, int *rot_a, int *rot_b);
+int			mark_lis(t_ps *ps);
+
+/* Common tools: ranks and the shortest rotation to the top */
 void		assign_indices(t_stack *a);
 int			forward_is_cheaper(int position, int size);
+int			node_position(t_stack *s, t_node *target);
 void		bring_to_top(t_ps *ps, t_node *target, char stack);
 
 /* Medium O(n sqrt n): chunk_sort.c, chunk_pull.c */

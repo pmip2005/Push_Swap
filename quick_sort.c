@@ -6,14 +6,14 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:34:30 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 21:09:58 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Um bloco no fundo de uma stack que so tem esse bloco tambem esta no    */
-/* topo; tratar como topo poupa as rotacoes rra/rrb.                      */
+/* A block at the bottom of a stack that has only this block is also at */
+/* the top. Using the top saves rra/rrb rotations.                      */
 static void	normalize(t_ps *ps, t_chunk *chunk)
 {
 	if (chunk->loc == BOTTOM_A && ps->a.size == chunk->size)
@@ -22,8 +22,8 @@ static void	normalize(t_ps *ps, t_chunk *chunk)
 		chunk->loc = TOP_B;
 }
 
-/* Caso base (bloco com 0, 1 ou 2 elementos): leva-os para o topo de A    */
-/* e, se forem 2 e estiverem trocados, faz sa.                            */
+/* Base case (block with 0, 1 or 2 numbers): moves them to the top of A */
+/* and, if there are 2 in the wrong order, does sa.                     */
 static void	sort_tiny(t_ps *ps, t_chunk *chunk)
 {
 	int	i;
@@ -35,9 +35,10 @@ static void	sort_tiny(t_ps *ps, t_chunk *chunk)
 		op_sa(ps);
 }
 
-/* Ordena o bloco e deixa-o no topo de A, por cima do que ja esta         */
-/* ordenado. Divide-o em tres partes e ordena primeiro a dos maiores,     */
-/* depois a do meio e por fim a dos menores, cada uma por cima da outra.  */
+/* Sorts the block and leaves it on top of A, above the part that is  */
+/* already sorted. It splits the block in three parts and sorts first */
+/* the big part, then the middle part, then the small part. Each one  */
+/* ends on top of the one before.                                     */
 static void	sort_chunk(t_ps *ps, t_chunk *chunk)
 {
 	t_chunk	parts[3];
@@ -54,12 +55,12 @@ static void	sort_chunk(t_ps *ps, t_chunk *chunk)
 	sort_chunk(ps, &parts[2]);
 }
 
-/* Complex O(n log n) - quick sort com 3 partes e 4 locais:               */
-/* cada bloco esta no topo ou no fundo de A ou de B. Com dois pivos       */
-/* (ranks a 1/3 e 2/3 do bloco), cada elemento e movido para um de tres   */
-/* outros locais com no maximo 3 operacoes. Cada nivel da recursao custa  */
-/* O(n) e o tamanho dos blocos divide-se por 3 a cada nivel, logo ha      */
-/* log3(n) niveis. Total: O(n log n) operacoes.                           */
+/* Complex O(n log n) - quick sort with 3 parts and 4 places:            */
+/* each block is at the top or the bottom of A or B. Two pivots (ranks   */
+/* at 1/3 and 2/3 of the block) split it. Each number goes to one of the */
+/* 3 other places with at most 3 operations. Each level of recursion     */
+/* costs O(n) and the blocks are 3 times smaller at each level, so       */
+/* there are log3(n) levels. Total: O(n log n) operations.               */
 void	quick_sort(t_ps *ps)
 {
 	t_chunk	all;

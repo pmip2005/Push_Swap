@@ -6,15 +6,15 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 00:32:47 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Le as flags, valida os numeros, mede a desordem antes de qualquer      */
-/* operacao, ordena, escreve as operacoes e, com --bench, mostra as       */
-/* metricas no stderr.                                                    */
+/* Reads the flags, checks the numbers, measures the disorder before any */
+/* operation, sorts, prints the operations and, with --bench, prints     */
+/* the numbers on stderr.                                                */
 int	main(int argc, char **argv)
 {
 	t_ps	ps;

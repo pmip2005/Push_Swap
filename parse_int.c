@@ -6,14 +6,14 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 22:29:50 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Le so digitos e verifica o limite antes de multiplicar, para que nem   */
-/* tokens enormes provoquem overflow. Falha se nao houver nenhum digito.  */
+/* Reads only digits and checks the limit before it multiplies, so even */
+/* very big tokens can not overflow. Fails if there is no digit.        */
 static int	parse_magnitude(const char *text, long long limit, long long *acc)
 {
 	int	digit;
@@ -34,8 +34,8 @@ static int	parse_magnitude(const char *text, long long limit, long long *acc)
 	return (1);
 }
 
-/* Converte um token (sinal opcional + digitos) para int.                 */
-/* Devolve 1 em sucesso e 0 em erro; so altera *value em sucesso.         */
+/* Changes one token (optional sign + digits) into an int.               */
+/* Returns 1 if it works and 0 on error; changes *value only on success. */
 int	parse_int(const char *text, int *value)
 {
 	int			sign;

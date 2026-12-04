@@ -6,13 +6,13 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 21:36:03 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Coloca node no fundo da stack (usado pelo parsing, em ordem). */
+/* Puts node at the bottom of the stack (the parsing uses it, in order). */
 void	stack_push_bottom(t_stack *stack, t_node *node)
 {
 	node->below = NULL;
@@ -25,7 +25,7 @@ void	stack_push_bottom(t_stack *stack, t_node *node)
 	stack->size++;
 }
 
-/* Retira e devolve o no do fundo, ou NULL se a stack estiver vazia. */
+/* Takes out the bottom node and returns it, or NULL if it is empty. */
 t_node	*stack_pop_bottom(t_stack *stack)
 {
 	t_node	*popped;
@@ -44,7 +44,7 @@ t_node	*stack_pop_bottom(t_stack *stack)
 	return (popped);
 }
 
-/* O primeiro passa a ser o ultimo (base de ra/rb). */
+/* The first becomes the last (used by ra/rb). */
 void	stack_rotate(t_stack *stack)
 {
 	if (stack->size < 2)
@@ -52,7 +52,7 @@ void	stack_rotate(t_stack *stack)
 	stack_push_bottom(stack, stack_pop(stack));
 }
 
-/* O ultimo passa a ser o primeiro (base de rra/rrb). */
+/* The last becomes the first (used by rra/rrb). */
 void	stack_reverse_rotate(t_stack *stack)
 {
 	if (stack->size < 2)
@@ -60,7 +60,7 @@ void	stack_reverse_rotate(t_stack *stack)
 	stack_push(stack, stack_pop_bottom(stack));
 }
 
-/* Liberta todos os nos da stack. */
+/* Frees all the nodes of the stack. */
 void	stack_clear(t_stack *stack)
 {
 	while (stack->size)

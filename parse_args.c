@@ -6,14 +6,14 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 23:08:33 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Valida um token e junta-o ao fundo de A.                               */
-/* Falha se nao for um int valido ou se ja existir em A (duplicado).      */
+/* Checks one token and adds it at the bottom of A.                     */
+/* Fails if it is not a valid int or if it is already in A (duplicate). */
 static int	append_token(t_stack *a, const char *text)
 {
 	int		parsed_value;
@@ -30,8 +30,8 @@ static int	append_token(t_stack *a, const char *text)
 	return (1);
 }
 
-/* Divide um argumento por espacos ("3 1 2") e junta cada token por ordem. */
-/* Um argumento vazio ou so com espacos e um erro.                         */
+/* Splits one argument by spaces ("3 1 2") and adds each token in order. */
+/* An empty argument, or one with only spaces, is an error.              */
 static int	append_argument(t_stack *a, const char *argument)
 {
 	char	**tokens;
@@ -52,8 +52,8 @@ static int	append_argument(t_stack *a, const char *argument)
 	return (free_tokens(tokens), 1);
 }
 
-/* Preenche A com argv[1..argc-1]; o primeiro numero fica no topo.         */
-/* Em erro liberta A e devolve 0. Sem argumentos devolve 1 com A vazia.    */
+/* Fills A with argv[1..argc-1]; the first number is on top.          */
+/* On error it frees A and returns 0. With no arguments it returns 1. */
 int	parse_arguments(t_stack *a, int argc, char **argv)
 {
 	int	i;

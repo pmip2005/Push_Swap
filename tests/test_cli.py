@@ -57,6 +57,13 @@ def valid(arguments, values):
     return len(moves)
 
 
+def trivial_shape(values):
+    """Sorted-but-rotated or strictly decreasing: adaptive shortcuts these."""
+    start = min(range(len(values)), key=values.__getitem__)
+    rotated = values[start:] + values[:start]
+    return rotated == sorted(values) or values == sorted(values, reverse=True)
+
+
 def inversion_case(size, mistakes):
     """Construct an input with an exact inversion count for dispatch tests."""
     remaining = list(range(size))
@@ -144,9 +151,12 @@ def main():
         args = list(map(str, values))
         expected = run([selected, *args])
         for strategy in ((), ('--adaptive',)):
-            valid([*strategy, *args], values)
+            moves = valid([*strategy, *args], values)
             result = run([*strategy, *args])
-            if result.stdout != expected.stdout:
+            if trivial_shape(values):
+                if moves > len(expected.stdout.splitlines()):
+                    raise RuntimeError(f'Shape shortcut worse at {mistakes}/45')
+            elif result.stdout != expected.stdout:
                 raise RuntimeError(f'Wrong adaptive strategy at {mistakes}/45 inversions')
             count += 1
     print('  [PASS] Adaptive dispatch at and around both disorder thresholds', flush=True)

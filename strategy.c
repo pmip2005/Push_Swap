@@ -6,18 +6,18 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:08:02 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Regime do modo adaptativo segundo a desordem medida:                   */
-/*   disorder < 0.2        -> SIMPLE  (O(n^2))                            */
-/*   0.2 <= disorder < 0.5 -> MEDIUM  (O(n sqrt n))                       */
-/*   disorder >= 0.5       -> COMPLEX (O(n log n))                        */
-/* Compara em inteiros (mistakes * 5 < pairs <=> disorder < 0.2) para    */
-/* evitar erros de arredondamento junto aos limites.                     */
+/* Regime of the adaptive mode, from the measured disorder:           */
+/*   disorder < 0.2        -> SIMPLE  (O(n^2))                        */
+/*   0.2 <= disorder < 0.5 -> MEDIUM  (O(n sqrt n))                   */
+/*   disorder >= 0.5       -> COMPLEX (O(n log n))                    */
+/* We compare with integers (mistakes * 5 < pairs <=> disorder < 0.2) */
+/* so there are no rounding errors near the limits.                   */
 static t_strategy	disorder_regime(t_stats *stats)
 {
 	if (stats->mistakes == 0 || stats->mistakes * 5 < stats->pairs)
@@ -27,8 +27,10 @@ static t_strategy	disorder_regime(t_stats *stats)
 	return (COMPLEX);
 }
 
-/* Executa a estrategia pedida. No modo adaptativo, ate 5 elementos usa   */
-/* sempre a ordenacao de casos pequenos (custo constante).                */
+/* Runs the chosen strategy. In adaptive mode, up to 5 elements always */
+/* use the small-case sort (constant cost) and, before it chooses the  */
+/* regime, it solves the easy shapes at once (sort_shape, O(n)): a     */
+/* rotated sorted list or a list from big to small.                    */
 void	sort_stack(t_ps *ps)
 {
 	ps->regime = ps->strategy;
@@ -37,7 +39,9 @@ void	sort_stack(t_ps *ps)
 	if (stack_is_sorted(&ps->a))
 		return ;
 	if (ps->strategy == ADAPTIVE && ps->a.size <= 5)
-		simple_sort(ps);
+		sort_five(ps);
+	else if (ps->strategy == ADAPTIVE && sort_shape(ps))
+		return ;
 	else if (ps->regime == SIMPLE)
 		simple_sort(ps);
 	else if (ps->regime == MEDIUM)

@@ -6,14 +6,14 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 17:04:03 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Ordena exatamente tres valores com no maximo duas operacoes:           */
-/* poe o maior no fundo e, se preciso, troca os dois de cima.             */
+/* Sorts exactly three values with at most two operations:           */
+/* puts the biggest at the bottom and, if needed, swaps the top two. */
 static void	sort_three(t_ps *ps)
 {
 	t_node	*largest;
@@ -35,7 +35,7 @@ static void	sort_three(t_ps *ps)
 		op_sa(ps);
 }
 
-/* Ordena A quando tem no maximo tres elementos. */
+/* Sorts A when it has at most three elements. */
 void	sort_small(t_ps *ps)
 {
 	if (stack_is_sorted(&ps->a))
@@ -46,7 +46,7 @@ void	sort_small(t_ps *ps)
 		sort_three(ps);
 }
 
-/* Devolve o no com o menor valor de A. */
+/* Returns the node with the smallest value of A. */
 static t_node	*find_min(t_stack *a)
 {
 	t_node	*smallest;
@@ -63,12 +63,11 @@ static t_node	*find_min(t_stack *a)
 	return (smallest);
 }
 
-/* Simple O(n^2) - extracao do minimo (selection sort):                   */
-/* enquanto A tiver mais de 3 elementos e nao estiver ordenada, leva o    */
-/* minimo ao topo pelo caminho mais curto (<= n/2 rotacoes) e envia-o     */
-/* para B. Ordena os restantes e devolve tudo com pa.                     */
-/* Custo: n * (n/2 + 1) + n operacoes no pior caso -> O(n^2).             */
-void	simple_sort(t_ps *ps)
+/* Cases with 4 and 5 elements - take out the minimum: while A has more */
+/* than 3 elements and is not sorted, bring the minimum to the top by   */
+/* the short way and send it to B. Sort the last 3, then pa all back.   */
+/* For up to 5 elements this costs at most about 12 operations.         */
+void	sort_five(t_ps *ps)
 {
 	while (ps->a.size > 3 && !stack_is_sorted(&ps->a))
 	{

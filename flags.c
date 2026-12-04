@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:08:02 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Compara duas strings completas. */
+/* Compares two full strings. */
 static int	same_word(const char *left, const char *right)
 {
 	while (*left && *left == *right)
@@ -23,7 +23,7 @@ static int	same_word(const char *left, const char *right)
 	return (*left == *right);
 }
 
-/* Traduz uma flag de estrategia; devolve -1 se nao for uma delas. */
+/* Gives the strategy of a flag, or -1 if it is not a strategy flag. */
 static int	strategy_value(const char *flag)
 {
 	if (same_word(flag, "--simple"))
@@ -37,9 +37,9 @@ static int	strategy_value(const char *flag)
 	return (-1);
 }
 
-/* Consome as flags iniciais, em qualquer ordem: no maximo uma estrategia */
-/* e um --bench. O primeiro argumento que nao seja uma flag aceite (ou uma */
-/* flag repetida) fica para o parsing, que o rejeita com "Error".          */
+/* Reads the flags at the start, in any order: at most one strategy and */
+/* one --bench. The first argument that is not an accepted flag (or a   */
+/* flag we already saw) goes to the parsing, which says "Error".        */
 void	read_flags(int *argc, char ***argv, t_ps *ps)
 {
 	int	has_strategy;

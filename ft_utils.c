@@ -6,13 +6,13 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 14:19:44 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Numero de caracteres antes do '\0'. */
+/* Number of characters before the '\0'. */
 size_t	ft_strlen(const char *s)
 {
 	size_t	i;
@@ -23,7 +23,7 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-/* Copia ate len caracteres de s a partir de start para uma nova string. */
+/* Copies up to len characters of s, from start, into a new string. */
 char	*ft_substr(const char *s, unsigned int start, size_t len)
 {
 	size_t	i;
@@ -50,13 +50,13 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	return (sub);
 }
 
-/* Escreve a string s no descritor fd. */
+/* Writes the string s on the file descriptor fd. */
 void	ft_putstr_fd(const char *s, int fd)
 {
 	write(fd, s, ft_strlen(s));
 }
 
-/* Escreve o numero n em decimal no descritor fd. */
+/* Writes the number n in base 10 on the file descriptor fd. */
 void	ft_putnbr_fd(long long n, int fd)
 {
 	char	digit;

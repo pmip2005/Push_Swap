@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:16:47 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* pa: passa o topo de B para o topo de A. Nao faz nada se B estiver vazia. */
+/* pa: moves the top of B to the top of A. Does nothing if B is empty. */
 void	op_pa(t_ps *ps)
 {
 	if (!ps->b.size)
@@ -21,7 +21,7 @@ void	op_pa(t_ps *ps)
 	record_op(ps, OP_PA);
 }
 
-/* pb: passa o topo de A para o topo de B. Nao faz nada se A estiver vazia. */
+/* pb: moves the top of A to the top of B. Does nothing if A is empty. */
 void	op_pb(t_ps *ps)
 {
 	if (!ps->a.size)

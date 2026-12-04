@@ -6,19 +6,19 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:34:30 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Para onde vai cada parte (0 = maiores, 1 = meio, 2 = menores),         */
-/* conforme o local do bloco. Os maiores vao sempre para A e os menores   */
-/* sempre para B, para serem os ultimos a voltar:                         */
-/*   TOP_A    -> BOTTOM_A, TOP_B,    BOTTOM_B                             */
-/*   BOTTOM_A -> TOP_A,    TOP_B,    BOTTOM_B                             */
-/*   TOP_B    -> TOP_A,    BOTTOM_A, BOTTOM_B                             */
-/*   BOTTOM_B -> TOP_A,    BOTTOM_A, TOP_B                                */
+/* Where each part goes (0 = big, 1 = middle, 2 = small), for each place */
+/* of the block. Big numbers always go to A and small numbers always go  */
+/* to B, so they come back last:                                         */
+/*   TOP_A    -> BOTTOM_A, TOP_B,    BOTTOM_B                            */
+/*   BOTTOM_A -> TOP_A,    TOP_B,    BOTTOM_B                            */
+/*   TOP_B    -> TOP_A,    BOTTOM_A, BOTTOM_B                            */
+/*   BOTTOM_B -> TOP_A,    BOTTOM_A, TOP_B                               */
 static void	destinations(t_loc loc, t_loc dest[3])
 {
 	dest[0] = TOP_A;
@@ -32,7 +32,7 @@ static void	destinations(t_loc loc, t_loc dest[3])
 		dest[2] = TOP_B;
 }
 
-/* Inicia uma parte vazia no local loc, com o primeiro rank lo. */
+/* Starts an empty part at place loc, with first rank lo. */
 static void	init_part(t_chunk *part, t_loc loc, int lo)
 {
 	part->loc = loc;
@@ -40,8 +40,8 @@ static void	init_part(t_chunk *part, t_loc loc, int lo)
 	part->lo = lo;
 }
 
-/* Divide o bloco em tres partes pelos pivos (ranks a 1/3 e 2/3):         */
-/* parts[0] = [high, fim), parts[1] = [low, high), parts[2] = [lo, low).  */
+/* Splits the block in three parts with the pivots (ranks at 1/3, 2/3):  */
+/* parts[0] = [high, end), parts[1] = [low, high), parts[2] = [lo, low). */
 void	split_chunk(t_ps *ps, t_chunk *chunk, t_chunk parts[3])
 {
 	t_loc	dest[3];

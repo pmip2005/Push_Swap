@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:52:55 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Nome da operacao, tal como e escrito no stdout. */
+/* Name of the operation, as we print it on stdout. */
 const char	*op_name(t_op op)
 {
 	if (op == OP_SA)
@@ -38,8 +38,8 @@ const char	*op_name(t_op op)
 	return ("rrr");
 }
 
-/* Escreve no stdout todas as operacoes do buffer, uma por linha, e      */
-/* conta quantas vezes aparece cada uma (para o --bench).                */
+/* Prints all operations of the buffer on stdout, one per line, and */
+/* counts how many times we print each one (for --bench).           */
 void	flush_ops(t_ps *ps)
 {
 	int	i;
@@ -52,4 +52,23 @@ void	flush_ops(t_ps *ps)
 		ps->stats.count[ps->ops[i]]++;
 		i++;
 	}
+}
+
+/* No memory: frees everything, prints "Error" and stops. */
+void	exit_error(t_ps *ps)
+{
+	free_all(ps);
+	ft_putstr_fd("Error\n", 2);
+	exit(1);
+}
+
+/* Frees both stacks and the operation buffer. */
+void	free_all(t_ps *ps)
+{
+	stack_clear(&ps->a);
+	stack_clear(&ps->b);
+	free(ps->ops);
+	ps->ops = NULL;
+	ps->ops_len = 0;
+	ps->ops_cap = 0;
 }

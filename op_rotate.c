@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:26:25 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* ra: o primeiro elemento de A passa a ser o ultimo. */
+/* ra: the first element of A becomes the last. */
 void	op_ra(t_ps *ps)
 {
 	if (ps->a.size < 2)
@@ -21,7 +21,7 @@ void	op_ra(t_ps *ps)
 	record_op(ps, OP_RA);
 }
 
-/* rb: o primeiro elemento de B passa a ser o ultimo. */
+/* rb: the first element of B becomes the last. */
 void	op_rb(t_ps *ps)
 {
 	if (ps->b.size < 2)
@@ -30,7 +30,7 @@ void	op_rb(t_ps *ps)
 	record_op(ps, OP_RB);
 }
 
-/* rr: ra e rb ao mesmo tempo. */
+/* rr: ra and rb at the same time. */
 void	op_rr(t_ps *ps)
 {
 	if (ps->a.size < 2 && ps->b.size < 2)

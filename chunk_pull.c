@@ -6,13 +6,13 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:34:30 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Procura em B o no com o rank indicado. */
+/* Finds the node with this rank in B. */
 static t_node	*find_rank(t_stack *b, int rank)
 {
 	t_node	*scan;
@@ -23,7 +23,7 @@ static t_node	*find_rank(t_stack *b, int rank)
 	return (scan);
 }
 
-/* Menor numero de rotacoes para levar target ao topo de B. */
+/* Smallest number of rotations to bring target to the top of B. */
 static int	cost_of(t_stack *b, t_node *target)
 {
 	t_node	*scan;
@@ -41,9 +41,9 @@ static int	cost_of(t_stack *b, t_node *target)
 	return (b->size - pos);
 }
 
-/* Devolve a A o maior rank que ainda esta em B.                          */
-/* Se o segundo maior estiver bastante mais perto do topo, envia-o        */
-/* primeiro, depois o maior, e corrige a ordem com um sa.                 */
+/* Moves the biggest rank of B back to A.                             */
+/* If the second biggest is much closer to the top, it moves that one */
+/* first, then the biggest, and fixes the order with one sa.          */
 void	pull_max(t_ps *ps)
 {
 	t_node	*big;

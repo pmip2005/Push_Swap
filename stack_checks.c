@@ -6,13 +6,13 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 21:36:03 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Devolve 1 se os valores estiverem em ordem crescente do topo ao fundo. */
+/* Returns 1 if the values go from small to big, from top to bottom. */
 int	stack_is_sorted(t_stack *stack)
 {
 	t_node	*current;
@@ -29,7 +29,7 @@ int	stack_is_sorted(t_stack *stack)
 	return (1);
 }
 
-/* Devolve 1 se value ja existir na stack (deteta duplicados). */
+/* Returns 1 if value is already in the stack (finds duplicates). */
 int	stack_contains(t_stack *stack, int value)
 {
 	t_node	*current;
@@ -44,7 +44,7 @@ int	stack_contains(t_stack *stack, int value)
 	return (0);
 }
 
-/* Cria um no isolado com value; o rank fica por atribuir (-1). */
+/* Makes a new node with value; the rank is not set yet (-1). */
 t_node	*node_new(int value)
 {
 	t_node	*node;
@@ -54,6 +54,7 @@ t_node	*node_new(int value)
 		return (NULL);
 	node->value = value;
 	node->index = -1;
+	node->keep = 0;
 	node->above = NULL;
 	node->below = NULL;
 	return (node);

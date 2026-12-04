@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:08:02 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Nome da estrategia pedida (a flag usada, ou Adaptive por omissao). */
+/* Name of the strategy we asked for (the flag, or Adaptive by default). */
 static const char	*strategy_name(t_strategy strategy)
 {
 	if (strategy == SIMPLE)
@@ -24,7 +24,7 @@ static const char	*strategy_name(t_strategy strategy)
 	return ("Adaptive");
 }
 
-/* Classe de complexidade do metodo efetivamente usado. */
+/* Complexity class of the method we really used. */
 static const char	*regime_complexity(t_strategy regime)
 {
 	if (regime == SIMPLE)
@@ -34,8 +34,8 @@ static const char	*regime_complexity(t_strategy regime)
 	return ("O(n log n)");
 }
 
-/* Escreve a desordem em percentagem com duas casas decimais,            */
-/* arredondada: centesimos = round(mistakes * 10000 / pairs).            */
+/* Prints the disorder in percent with two decimals, rounded: */
+/* hundredths = round(mistakes * 10000 / pairs).              */
 static void	print_disorder(t_stats *stats)
 {
 	long long	hundredths;
@@ -52,7 +52,7 @@ static void	print_disorder(t_stats *stats)
 	ft_putstr_fd("%\n", 2);
 }
 
-/* Total de operacoes escritas. */
+/* Total number of printed operations. */
 static int	total_ops(t_stats *stats)
 {
 	int	total;
@@ -65,8 +65,8 @@ static int	total_ops(t_stats *stats)
 	return (total);
 }
 
-/* Metricas do modo --bench, todas no stderr, depois da ordenacao:        */
-/* desordem, estrategia e classe, total e contagem de cada operacao.      */
+/* The --bench output, all on stderr, after sorting: disorder, */
+/* strategy and class, total and the count of each operation.  */
 void	print_bench(t_ps *ps)
 {
 	int	op;

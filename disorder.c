@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:08:02 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Conta os pares (i, j), com i acima de j, em que A[i] > A[j]. */
+/* Counts the pairs (i, j), with i above j, where A[i] > A[j]. */
 static long long	count_mistakes(t_stack *a)
 {
 	t_node		*first;
@@ -34,8 +34,8 @@ static long long	count_mistakes(t_stack *a)
 	return (mistakes);
 }
 
-/* Guarda mistakes e total_pairs; disorder = mistakes / total_pairs.     */
-/* Tem de ser chamada antes de qualquer operacao.                        */
+/* Saves mistakes and total_pairs; disorder = mistakes / total_pairs. */
+/* We must call it before any operation.                              */
 void	measure_disorder(t_ps *ps)
 {
 	ps->stats.mistakes = count_mistakes(&ps->a);

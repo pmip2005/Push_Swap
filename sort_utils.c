@@ -6,14 +6,14 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 22:10:01 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 21:09:58 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Atribui a cada no o seu rank: quantos valores de A sao menores.        */
-/* Depois disto os valores passam a ser 0..n-1 sem buracos.               */
+/* Gives each node its rank: how many values of A are smaller. */
+/* After this the values are 0..n-1 with no gaps.              */
 void	assign_indices(t_stack *a)
 {
 	t_node	*current;
@@ -34,14 +34,14 @@ void	assign_indices(t_stack *a)
 	}
 }
 
-/* Rodar para cima (ra/rb) e mais barato que rodar para baixo? */
+/* Is rotating up (ra/rb) cheaper than rotating down? */
 int	forward_is_cheaper(int position, int size)
 {
 	return (position < size - position);
 }
 
-/* Posicao de target a contar do topo (0 = topo), ou -1 se nao existir. */
-static int	node_position(t_stack *s, t_node *target)
+/* Position of target from the top (0 = top), or -1 if it is not there. */
+int	node_position(t_stack *s, t_node *target)
 {
 	t_node	*scan;
 	int		pos;
@@ -58,8 +58,8 @@ static int	node_position(t_stack *s, t_node *target)
 	return (pos);
 }
 
-/* Leva target ao topo da stack indicada ('a' ou 'b') pelo lado mais      */
-/* curto. Nao faz nada se target nao pertencer a essa stack.              */
+/* Brings target to the top of the stack ('a' or 'b') by the short way. */
+/* Does nothing if target is not in this stack.                         */
 void	bring_to_top(t_ps *ps, t_node *target, char stack)
 {
 	t_stack	*s;

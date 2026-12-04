@@ -6,14 +6,14 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:24:34 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Conta as palavras separadas por c e reserva o array (mais o NULL).   */
-/* Devolve NULL se s for NULL ou se a alocacao falhar.                   */
+/* Counts the words split by c and makes the array (plus the NULL). */
+/* Returns NULL if s is NULL or if malloc fails.                    */
 static char	**allocate_words(const char *s, char c)
 {
 	int	i;
@@ -32,7 +32,7 @@ static char	**allocate_words(const char *s, char c)
 	return (malloc(sizeof(char *) * (words + 1)));
 }
 
-/* Comprimento da palavra que comeca em s[i]. */
+/* Length of the word that starts at s[i]. */
 static int	word_len(const char *s, char c, int i)
 {
 	int	len;
@@ -43,7 +43,7 @@ static int	word_len(const char *s, char c, int i)
 	return (len);
 }
 
-/* Liberta as count palavras ja criadas e o proprio array. */
+/* Frees the count words we already made, and the array. */
 static void	free_words(char **words, int count)
 {
 	int	i;
@@ -54,7 +54,7 @@ static void	free_words(char **words, int count)
 	free(words);
 }
 
-/* Divide s por c. Devolve NULL se alguma alocacao falhar. */
+/* Splits s by c. Returns NULL if a malloc fails. */
 char	**ft_split(const char *s, char c)
 {
 	int		i;

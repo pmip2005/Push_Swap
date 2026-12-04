@@ -6,13 +6,13 @@
 /*   By: debento <debento@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:52:55 by debento           #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* No que esta no local loc. */
+/* The node that is at place loc. */
 t_node	*node_at(t_ps *ps, t_loc loc)
 {
 	if (loc == TOP_A)
@@ -24,11 +24,11 @@ t_node	*node_at(t_ps *ps, t_loc loc)
 	return (ps->b.bottom);
 }
 
-/* Move o no do local from para o local to (from != to), em tres passos:  */
-/* 1. se estiver no fundo, traz-o ao topo da sua stack (rra / rrb);       */
-/* 2. se o destino for a outra stack, empurra-o para la (pb / pa);        */
-/* 3. se o destino for um fundo, roda-o para la (ra / rb).                */
-/* Cada movimento custa no maximo 3 operacoes.                            */
+/* Moves the node from place from to place to (from != to), in 3 steps:   */
+/* 1. if it is at a bottom, bring it to the top of its stack (rra / rrb); */
+/* 2. if it goes to the other stack, push it there (pb / pa);             */
+/* 3. if it goes to a bottom, rotate it there (ra / rb).                  */
+/* Each move costs at most 3 operations.                                  */
 void	move_node(t_ps *ps, t_loc from, t_loc to)
 {
 	int	from_a;

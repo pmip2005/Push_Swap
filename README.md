@@ -13,7 +13,7 @@ The binary embeds four strategies, selectable at runtime:
 
 | Flag | Strategy | Class (in Push_swap operations) |
 |---|---|---|
-| `--simple` | Minimum extraction (selection sort) | O(n²) |
+| `--simple` | Insertion sort (keeps the longest sorted subsequence) | O(n²) |
 | `--medium` | Chunk sort | O(n√n) |
 | `--complex` | 3-way quick sort over 4 locations | O(n log n) |
 | `--adaptive` (default) | Chooses one of the above from the measured disorder | see below |
@@ -73,15 +73,26 @@ Both rewrites leave the stacks in exactly the same state, so the output stays
 correct and only gets shorter. This never increases the number of operations,
 so it does not change any complexity class.
 
-### Simple — minimum extraction, O(n²)
+### Simple — insertion sort adaptation, O(n²)
 
-While a is not sorted and has more than 3 elements: bring the minimum of a to
-the top through the shorter direction (`ra` or `rra`) and `pb` it. Sort the
-last 3, then `pa` everything back.
+1. Find the **longest increasing subsequence** (LIS) of a, from top to
+   bottom (classic O(n²) dynamic programming, no moves). Those elements are
+   already in the right order, so they stay in a.
+2. Go through a once: `pb` the others, `ra` the kept ones.
+3. While b is not empty, insert into a the element of b that is **cheapest**
+   to place: cost = rotations of a to prepare its place + rotations of b to
+   bring it to the top (rotations in the same direction are done together
+   with `rr`/`rrr`). a always stays sorted "in a circle".
+4. Rotate a until the smallest is on top.
 
-* Time: each extraction costs at most n/2 rotations + 1 push, for n elements,
-  plus n `pa`: at most n²/2 + 2n operations → **O(n²)**.
-* It stops as soon as a is sorted, so nearly sorted input is cheap.
+With 5 elements or fewer it uses minimum extraction instead (bring the
+minimum to the top, `pb`, sort the last 3, `pa` back).
+
+* Time: each insertion costs at most n rotations and there are at most n
+  insertions → **O(n²)**.
+* With low disorder the LIS contains almost every element, so only a few are
+  moved: ~2 100 operations for 500 numbers with disorder 0.13 (minimum
+  extraction needed ~9 500 there).
 
 ### Medium — chunk sort with a sliding window, O(n√n)
 
@@ -125,21 +136,29 @@ Before any move, the disorder is measured as
 
 | Disorder | Regime | Method used |
 |---|---|---|
-| < 0.2 | low | Simple (minimum extraction) — O(n²) |
+| < 0.2 | low | Simple (insertion sort) — O(n²) |
 | 0.2 ≤ d < 0.5 | medium | Chunk sort — O(n√n) |
 | ≥ 0.5 | high | 3-way quick sort — O(n log n) |
 
 Rationale for the thresholds (the values required by the subject):
 
-* **Low disorder (< 0.2):** most elements are already in place. Minimum
-  extraction stops as soon as the rest of a is sorted, and the minimum is
-  usually near the top, so the real cost is far below its n² bound.
+* **Low disorder (< 0.2):** most elements are already in place. The insertion
+  sort keeps them where they are and only moves the few that are not, so its
+  real cost is far below its n² bound.
 * **Medium disorder:** the input has partial structure; the sliding window
   takes advantage of it (elements already near their place are pushed without
   extra rotations), and for ~100 elements it needs fewer operations than the
   quick sort.
 * **High disorder (≥ 0.5):** the input is essentially random or reversed; the
   O(n log n) quick sort scales best.
+
+Before choosing the regime, the adaptive mode solves two trivial shapes
+directly, in O(n) operations (which fits every regime):
+
+* **sorted but rotated** (e.g. `4 5 6 1 2 3`): just rotate until the smallest
+  is on top;
+* **strictly decreasing**: `rra` + `pb` for each element (the smallest goes
+  to b first), then `pa` everything back — about 3n operations.
 
 With 5 elements or fewer the adaptive mode always uses the small-case sort,
 whose cost is bounded by a constant.
@@ -152,19 +171,22 @@ sort recursion depth is O(log n).
 
 ### Measured results
 
-Random inputs (1000 for the default mode, 300 for the others), every output
-verified by replaying it:
+Random inputs (1000 for the default mode), every output verified by replaying
+it:
 
-| Size | Strategy | Average | Max |
-|---|---|---:|---:|
-| 100 | adaptive (default) | 569 | 633 |
-| 100 | medium | 533 | 582 |
-| 100 | complex | 611 | 633 |
-| 500 | adaptive (default) | 4364 | 4744 |
-| 500 | medium | 4571 | 4784 |
-| 500 | complex | 4186 | 4228 |
+| Size | Average | Max | "Excellent" target |
+|---|---:|---:|---:|
+| 100 | 569 | 633 | 700 |
+| 500 | 4364 | 4744 | 5500 |
 
-All below the "excellent" targets (700 and 5500).
+Other input shapes (default mode):
+
+| Input | 100 numbers | 500 numbers |
+|---|---:|---:|
+| Reversed | 295 | 1495 |
+| Sorted but rotated | ≤ 50 | ≤ 250 |
+| Low disorder (d ≈ 0.13) | ~240 | ~2 100 |
+| Medium disorder (d ≈ 0.44) | ~520 | ~4 470 |
 
 ## Resources
 

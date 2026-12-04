@@ -6,13 +6,13 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 00:00:53 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Liberta um array de strings terminado em NULL. */
+/* Frees an array of strings that ends with NULL. */
 void	free_tokens(char **tokens)
 {
 	size_t	i;
@@ -25,8 +25,8 @@ void	free_tokens(char **tokens)
 	free(tokens);
 }
 
-/* Divide text por qualquer espaco em branco (' ', \t, \n, \v, \f, \r).   */
-/* Trabalha numa copia para nao alterar o argumento original.            */
+/* Splits text by any white space (' ', \t, \n, \v, \f, \r). */
+/* It works on a copy, so the real argument does not change. */
 char	**split_whitespace(const char *text)
 {
 	char	*copy;

@@ -6,7 +6,7 @@
 #    By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 00:54:14 by ppoco             #+#    #+#              #
-#    Updated: 2026/12/03 21:09:58 by debento          ###   ########.fr        #
+#    Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr        #
 #                                                                              #
 #  **************************************************************************  #
 
@@ -14,7 +14,7 @@ NAME	:= push_swap
 CC		:= cc
 CFLAGS	:= -Wall -Wextra -Werror
 
-# Os objetos ficam numa pasta propria, fora dos fontes.
+# Object files go in their own folder, not next to the sources.
 OBJ_DIR	:= obj
 
 SRCS	:= \
@@ -38,6 +38,10 @@ SRCS	:= \
 	ft_split.c \
 	ft_utils.c \
 	sort_small.c \
+	shapes.c \
+	insert_sort.c \
+	insert_cost.c \
+	lis.c \
 	sort_utils.c \
 	chunk_sort.c \
 	chunk_pull.c \
@@ -51,13 +55,13 @@ OBJS	:= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-# So volta a ligar se algum objeto mudou (sem relink desnecessario).
+# Links again only if an object changed (no useless relink).
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-# Cada objeto depende do seu .c, do header e do Makefile.
-# A pasta obj e pre-requisito "order-only" (depois do |): tem de existir,
-# mas a sua data nao obriga a recompilar.
+# Each object depends on its .c, the header and the Makefile.
+# obj is an "order-only" prerequisite (after the |): it must exist,
+# but its date does not make files compile again.
 $(OBJ_DIR)/%.o: %.c push_swap.h Makefile | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -72,7 +76,7 @@ fclean: clean
 
 re: fclean all
 
-# Testes (nao fazem parte da entrega avaliada).
+# Tests (not part of the graded project).
 test: $(NAME)
 	python3 tests/test_cli.py
 

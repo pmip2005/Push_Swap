@@ -6,13 +6,13 @@
 /*   By: ppoco <ppoco@student.42lisboa.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 21:36:03 by ppoco             #+#    #+#             */
-/*   Updated: 2026/12/03 20:56:35 by debento          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:51:44 by debento          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Deixa a stack vazia, sem nos. */
+/* Makes the stack empty, with no nodes. */
 void	stack_init(t_stack *stack)
 {
 	stack->top = NULL;
@@ -20,7 +20,7 @@ void	stack_init(t_stack *stack)
 	stack->size = 0;
 }
 
-/* Coloca node no topo da stack. */
+/* Puts node on top of the stack. */
 void	stack_push(t_stack *stack, t_node *node)
 {
 	node->below = stack->top;
@@ -33,7 +33,7 @@ void	stack_push(t_stack *stack, t_node *node)
 	stack->size++;
 }
 
-/* Retira e devolve o no do topo, ou NULL se a stack estiver vazia. */
+/* Takes out the top node and returns it, or NULL if the stack is empty. */
 t_node	*stack_pop(t_stack *stack)
 {
 	t_node	*popped;
@@ -52,7 +52,7 @@ t_node	*stack_pop(t_stack *stack)
 	return (popped);
 }
 
-/* Passa o topo de source para o topo de destination (base de pa/pb). */
+/* Moves the top of source to the top of destination (used by pa/pb). */
 void	stack_send(t_stack *source, t_stack *destination)
 {
 	t_node	*to_send;
@@ -63,7 +63,7 @@ void	stack_send(t_stack *source, t_stack *destination)
 	stack_push(destination, to_send);
 }
 
-/* Troca os dois primeiros nos (base de sa/sb). */
+/* Swaps the first two nodes (used by sa/sb). */
 void	stack_swap(t_stack *stack)
 {
 	t_node	*first;
