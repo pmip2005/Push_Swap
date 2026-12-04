@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>push_swap</title>
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#ffffff">
+	<script>
+		/* Sets the theme before the page is drawn (no white flash). */
+		(function () {
+			var t = null;
+			try { t = localStorage.getItem('ps-theme'); } catch (e) { }
+			if (t !== 'light' && t !== 'dark')
+				t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			document.documentElement.dataset.theme = t;
+			document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0a0c19' : '#ffffff';
+		})();
+	</script>
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<a class="skip" href="#/" onclick="document.getElementById('app').focus(); return false;">Saltar para o conteúdo</a>
+	<header class="top">
+		<a class="brand" href="#/inicio"><span class="logo">ps</span>push_swap</a>
+		<nav id="nav" aria-label="main"></nav>
+		<div class="tools">
+			<div class="lang seg" role="group" aria-label="Language">
+				<button data-lang="pt">PT</button><button data-lang="en">EN</button>
+			</div>
+			<button class="theme icon"></button>
+			<button class="menu icon" aria-controls="nav" aria-expanded="false">☰</button>
+		</div>
+	</header>
+	<main id="app" tabindex="-1"></main>
+	<footer class="foot"></footer>
+
+	<script src="js/i18n.js"></script>
+	<script src="js/i18n_traces.js"></script>
+	<script src="js/sources.js"></script>
+	<script src="js/engine.js"></script>
+	<script src="js/tracer.js"></script>
+	<script src="js/traces_core.js"></script>
+	<script src="js/traces_sort.js"></script>
+	<script src="js/catalog.js"></script>
+	<script src="js/catalog_en.js"></script>
+	<script src="js/views.js"></script>
+	<script src="js/graph.js"></script>
+	<script src="js/lab.js"></script>
+	<script src="js/pages.js"></script>
+	<script src="js/app.js"></script>
+</body>
+</html>
