@@ -3,14 +3,14 @@
 The page reads the C code from there (a browser can not read local files
 by itself when you open index.html with a double click).
 
-Use:  python3 tools/gerar_fontes.py ../Push_Swap
+Use:  python3 tools/gerar_fontes.py [project folder, default: ..]
 """
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-PROJECT = Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / 'Push_Swap').resolve()
+PROJECT = Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent).resolve()
 
 files = sorted(PROJECT.glob('*.c')) + sorted(PROJECT.glob('*.h')) + [PROJECT / 'Makefile']
 sources = {f.name: f.read_text() for f in files if f.exists()}

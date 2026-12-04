@@ -80,8 +80,8 @@ Sim, e está verificado. `js/engine.js` tem as mesmas funções, com os mesmos n
 `tools/validar.js` corre o motor e os binários `push_swap` e `checker` com as mesmas entradas e compara a saída byte a byte:
 
 ```sh
-cd ../Push_Swap && make && make bonus && cd -
-node tools/validar.js ../Push_Swap
+cd .. && make && make bonus && cd -
+node tools/validar.js
 # OK: 880 cases, the JavaScript engine is equal to the C programs.
 ```
 
@@ -90,7 +90,7 @@ node tools/validar.js ../Push_Swap
 ```sh
 node tools/testar_tracos.js     # 107 funções, todos os exemplos, PT e EN
 python3 tools/contraste.py      # contraste dos temas claro e escuro
-node tools/validar.js ../Push_Swap
+node tools/validar.js
 ```
 
 `testar_tracos.js` falha se uma função do C não tiver página, se uma linha do depurador já não existir no código, se faltar o texto inglês de uma função ou se uma nota do depurador ficar em português no modo inglês.
@@ -98,9 +98,9 @@ node tools/validar.js ../Push_Swap
 ## Se o código C mudar
 
 ```sh
-python3 tools/gerar_fontes.py ../Push_Swap   # atualiza o código mostrado
+python3 tools/gerar_fontes.py   # atualiza o código mostrado
 node tools/testar_tracos.js
-node tools/validar.js ../Push_Swap
+node tools/validar.js
 ```
 
 Se mudares a lógica do C, muda também a função equivalente em `js/engine.js` e o passo a passo em `traces_*.js`.

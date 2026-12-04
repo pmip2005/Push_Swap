@@ -2,7 +2,7 @@
  * validar.js - checks that js/engine.js gives exactly the same output as
  * the real C programs (stdout, stderr and exit code).
  *
- * Use:  node tools/validar.js ../Push_Swap
+ * Use:  node tools/validar.js [project folder, default: ..]
  *       (the folder where push_swap and checker were built with make bonus)
  */
 'use strict';
@@ -12,7 +12,7 @@ const vm = require('vm');
 const { spawnSync } = require('child_process');
 
 const here = path.join(__dirname, '..');
-const project = path.resolve(process.argv[2] || path.join(here, '..', 'Push_Swap'));
+const project = path.resolve(process.argv[2] || path.join(here, '..'));
 const context = vm.createContext({ console });
 vm.runInContext(fs.readFileSync(path.join(here, 'js', 'engine.js'), 'utf8'), context,
 	{ filename: 'engine.js' });
