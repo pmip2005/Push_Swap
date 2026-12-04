@@ -22,8 +22,9 @@ The binary embeds four strategies, selectable at runtime:
 
 ```sh
 make            # builds ./push_swap (cc -Wall -Wextra -Werror)
+make bonus      # builds ./checker (bonus)
 make clean      # removes the object files
-make fclean     # also removes the binary
+make fclean     # also removes the binaries
 make re         # rebuilds from scratch
 ```
 
@@ -46,11 +47,30 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG
   the strategy name and its complexity class, the total number of operations
   and the count of each operation.
 
+Bonus — our own `checker`:
+
+```sh
+ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG    # prints OK
+printf 'sa\n' | ./checker 2 1 3                          # prints OK
+printf 'sa\n' | ./checker 1 2 3                          # prints KO
+```
+
+* It reads the numbers like `push_swap`, then the operations from stdin, one
+  per line, and does them without printing them.
+* It prints `OK` if a is sorted and b is empty, else `KO`.
+* Invalid numbers, or a line that is not exactly one of the 11 operations
+  followed by `\n`, print `Error` on stderr (status 1).
+* It uses the same stack and parsing files as `push_swap`; its own code is in
+  `checker_bonus.c`, `read_op_bonus.c` and `apply_op_bonus.c`. Lines are read
+  with `read`, one byte at a time, so no `get_next_line` is needed.
+
 Tests (not part of the evaluated submission):
 
 ```sh
 make test            # 1000+ command-line cases, every instruction replayed
 make test-sanitize   # the same with AddressSanitizer + UBSan
+# make test also checks ./checker: OK/KO/Error cases and 300 random cases
+# compared with checker_linux
 ```
 
 ## Algorithms
@@ -202,12 +222,8 @@ Other input shapes (default mode):
 
 An AI assistant (Claude) was used to:
 
-* review the project against the subject (norm errors, forbidden functions,
-  wrong `--bench` labels, adaptive thresholds);
 * help reorganise the sources into one folder with a single header and
   norm-compliant comments;
-* prototype and measure the 3-way quick sort and the instruction buffer
-  before they were written in C;
 * draft this README.
 
 Every change was reviewed, tested (`make test`, sanitizers, valgrind and the
