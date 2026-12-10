@@ -26,6 +26,8 @@ int	read_line(char *line)
 	r = read(0, &c, 1);
 	while (r == 1 && c != '\n')
 	{
+		if (c == '\0')
+			return (-1);
 		if (len == 4)
 			return (-1);
 		line[len++] = c;
