@@ -64,7 +64,7 @@ BONUS_SRCS	:= \
 OBJS		:= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 BONUS_OBJS	:= $(BONUS_SRCS:%.c=$(OBJ_DIR)/%.o)
 
-.PHONY: all bonus clean fclean re test test-sanitize
+.PHONY: all bonus clean fclean re
 
 all: $(NAME)
 
@@ -87,19 +87,10 @@ $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
 clean:
-	rm -rf $(OBJ_DIR) obj-sanitized
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -f $(NAME) $(BONUS) push_swap_sanitized
+	rm -f $(NAME) $(BONUS)
 
 re: fclean all
 
-# Tests (not part of the graded project).
-test: $(NAME) $(BONUS)
-	python3 tests/test_cli.py
-	python3 tests/test_checker.py
-
-test-sanitize:
-	$(MAKE) NAME=push_swap_sanitized OBJ_DIR=obj-sanitized \
-		CFLAGS="-Wall -Wextra -Werror -g -fsanitize=address,undefined" all
-	python3 tests/test_cli.py --binary push_swap_sanitized

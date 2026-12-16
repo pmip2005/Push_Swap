@@ -64,15 +64,6 @@ printf 'sa\n' | ./checker 1 2 3                          # prints KO
   `checker_bonus.c`, `read_op_bonus.c` and `apply_op_bonus.c`. Lines are read
   with `read`, one byte at a time, so no `get_next_line` is needed.
 
-Tests (not part of the evaluated submission):
-
-```sh
-make test            # 1000+ command-line cases, every instruction replayed
-make test-sanitize   # the same with AddressSanitizer + UBSan
-# make test also checks ./checker: OK/KO/Error cases and 300 random cases
-# compared with checker_linux
-```
-
 ## Algorithms
 
 All algorithms first replace each value by its **rank** (0 = smallest), so
@@ -226,8 +217,8 @@ An AI assistant (Claude) was used to:
   norm-compliant comments;
 * draft this README.
 
-Every change was reviewed, tested (`make test`, sanitizers, valgrind and the
-official `checker_linux`) and is understood and explainable by both authors.
+Every change was reviewed, tested (automated tests, sanitizers, valgrind and
+the official `checker_linux`) and is understood and explainable by both authors.
 
 ## Contributions
 
