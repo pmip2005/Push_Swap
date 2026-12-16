@@ -1,8 +1,0 @@
-obj/
-obj-sanitized/
-push_swap
-checker
-push_swap_sanitized
-checker_linux
-__pycache__/
-*.o
