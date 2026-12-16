@@ -199,6 +199,157 @@ Other input shapes (default mode):
 | Low disorder (d ≈ 0.13) | ~240 | ~2 100 |
 | Medium disorder (d ≈ 0.44) | ~520 | ~4 470 |
 
+## Tests we already used
+
+Every command below was run on this version of the project and gave the
+result shown. Run them from the project folder after `make && make bonus`
+(the loops need `bash`, `shuf` and `python3`).
+
+List of the tests:
+
+1. Build, norm and allowed functions
+2. Errors and edge cases
+3. Every strategy gives a correct result
+4. Every permutation of 3 and 5 numbers
+5. Move count limits
+6. Special input shapes
+7. `--bench`
+8. Bonus `checker`
+9. Sanitizers (AddressSanitizer + UndefinedBehaviorSanitizer)
+10. Automated test suites
+
+Each block can be copied and pasted into a terminal as it is.
+The comment at the end of a line (`# ...`) is the expected result.
+
+### 1. Build, norm and allowed functions
+
+```sh
+make && make bonus      # compiles with -Wall -Wextra -Werror, no warnings
+make && make bonus      # second time: "Nothing to be done" (no relink)
+norminette *.c *.h      # every file: OK!
+nm -u push_swap         # only exit, free, malloc, write
+nm -u checker           # only exit, free, malloc, read, write
+```
+
+### 2. Errors and edge cases
+
+```sh
+./push_swap 1 2 a          # Error (not a number)
+./push_swap 1 2 2          # Error (duplicate)
+./push_swap 2147483648     # Error (above INT_MAX)
+./push_swap -2147483649    # Error (below INT_MIN)
+./push_swap +              # Error (sign without digits)
+./push_swap ""             # Error (empty argument)
+./push_swap --foo 1 2      # Error (unknown flag)
+./push_swap 1 --simple 2   # Error (flags must come first)
+./push_swap                # prints nothing
+./push_swap 1 2 3          # prints nothing (already sorted)
+./push_swap "3 1 2"        # ra (numbers in one string also work)
+```
+
+`Error` is written to stderr.
+
+### 3. Every strategy gives a correct result
+
+```sh
+for s in --simple --medium --complex --adaptive; do
+  for n in 3 5 100 500; do
+    ARG=$(shuf -i 0-9999 -n $n | tr '\n' ' ')
+    echo "$s $n: $(./push_swap $s $ARG | ./checker $ARG)"
+  done
+done
+```
+
+Result: `OK` for all 16 lines.
+
+### 4. Every permutation of 3 and 5 numbers
+
+```sh
+python3 -c 'import itertools;[print(*p) for k in (3,5) for p in itertools.permutations(range(k))]' |
+while read -r ARG; do ./push_swap $ARG | ./checker $ARG; done | sort | uniq -c
+```
+
+Result: `126 OK` (6 + 120 permutations). The most moves for 5 numbers is
+10, and for 3 numbers it is 2.
+
+### 5. Move count limits
+
+```sh
+for n in 100 500; do
+  for s in --simple --medium --complex --adaptive; do
+    printf '%-11s n=%s max=' $s $n
+    for i in $(seq 20); do
+      ARG=$(shuf -i 0-9999 -n $n | tr '\n' ' ')
+      ./push_swap $s $ARG | wc -l
+    done | sort -n | tail -1
+  done
+done
+```
+
+Worst result over the runs (lower is better):
+
+| Strategy | 100 numbers | 500 numbers |
+|---|---:|---:|
+| `--simple` | 641 | 5667 |
+| `--medium` | 565 | 4735 |
+| `--complex` | 635 | 4225 |
+| `--adaptive` (default) | 633 | 4744 |
+
+The default mode stays under 700 and 5500. `--simple` is O(n²) and can go
+over 5500 for 500 numbers, which is expected.
+
+### 6. Special input shapes
+
+```sh
+./push_swap $(seq 100 -1 1) | wc -l           # reversed: 295
+./push_swap $(seq 51 100) $(seq 1 50) | wc -l # rotated: 50
+./push_swap $(seq 1 100) | wc -l              # sorted: 0
+```
+
+### 7. `--bench`
+
+```sh
+./push_swap --bench $(shuf -i 0-9999 -n 100) 2>&1 >/dev/null
+```
+
+It prints the disorder, the strategy used, the total and the count of every
+operation, on stderr only. The output on stdout stays the same.
+
+### 8. Bonus `checker`
+
+```sh
+printf 'sa\n' | ./checker 2 1 3     # OK
+printf 'sa\n' | ./checker 1 2 3     # KO
+printf 'pb\n' | ./checker 1 2 3     # KO (B is not empty)
+printf '' | ./checker 1 2 3         # OK
+printf 'xx\n' | ./checker 2 1 3     # Error (unknown operation)
+printf 'sa' | ./checker 2 1 3       # Error (no \n at the end)
+printf 'sa \n' | ./checker 2 1 3    # Error (extra space)
+./checker 1 1 < /dev/null           # Error (duplicate)
+./checker < /dev/null               # prints nothing
+```
+
+### 9. Sanitizers (AddressSanitizer + UndefinedBehaviorSanitizer)
+
+```sh
+make fclean
+make all bonus CFLAGS="-Wall -Wextra -Werror -g -fsanitize=address,undefined"
+# run the commands of sections 2, 3, 4 and 8 again
+make fclean && make all bonus   # back to the normal build
+```
+
+Result: no sanitizer report, same results as before.
+
+### 10. Automated test suites
+
+Besides the commands above, two Python suites (kept outside the submitted
+folder) were run on this version:
+
+* **CLI suite**: 1009 cases (errors, flags, every permutation up to 5, random
+  sizes for every strategy, each output replayed). All passed.
+* **Checker suite**: 46 cases (valid and invalid operations, `OK`/`KO`,
+  errors, comparison with `push_swap`). All passed.
+
 ## Resources
 
 * Donald Knuth, *The Art of Computer Programming, Vol. 3: Sorting and
